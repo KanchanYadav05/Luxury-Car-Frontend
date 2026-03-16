@@ -1,0 +1,117 @@
+/* ===== ABOUT PAGE CSS ===== */
+.about-hero {
+  padding: 100px 0;
+  background: linear-gradient(180deg, var(--black-2), var(--black));
+}
+.about-hero-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+.about-hero-content h1 {
+  font-size: clamp(2.5rem, 4vw, 4rem);
+  margin-bottom: 22px;
+  line-height: 1.1;
+}
+.about-hero-content p {
+  color: var(--gray-light);
+  line-height: 1.9;
+  margin-bottom: 16px;
+  font-size: 0.95rem;
+}
+.about-img-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 200px 200px;
+  gap: 14px;
+}
+.about-img-grid img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  border-radius: 16px;
+}
+.about-img-grid .img-tall {
+  grid-row: span 2;
+  height: auto;
+}
+
+/* Team */
+.team-section {
+  padding: 100px 0;
+  background: var(--black);
+}
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 28px;
+}
+.team-card {
+  background: var(--black-2);
+  border: 1px solid #222;
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: all var(--transition);
+  text-align: center;
+}
+.team-card:hover {
+  border-color: rgba(197,160,40,0.4);
+  transform: translateY(-5px);
+}
+.team-photo {
+  height: 240px;
+  overflow: hidden;
+}
+.team-photo img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  filter: grayscale(20%);
+  transition: filter 0.3s;
+}
+.team-card:hover .team-photo img { filter: grayscale(0); }
+.team-info { padding: 24px; }
+.team-name { font-size: 1.3rem; margin-bottom: 6px; }
+.team-role {
+  color: var(--gold);
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+}
+
+/* Values */
+.values-section {
+  padding: 100px 0;
+  background: var(--black-2);
+}
+.values-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+.value-card {
+  padding: 38px 30px;
+  border: 1px solid #222;
+  border-radius: var(--radius);
+  transition: border-color 0.3s;
+}
+.value-card:hover { border-color: rgba(197,160,40,0.3); }
+.value-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 3rem;
+  color: rgba(197,160,40,0.2);
+  line-height: 1;
+  margin-bottom: 16px;
+}
+.value-title { font-size: 1.3rem; margin-bottom: 12px; }
+.value-desc { color: var(--gray); font-size: 0.9rem; line-height: 1.8; }
+
+@media (max-width: 900px) {
+  .about-hero-grid { grid-template-columns: 1fr; }
+  .values-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 600px) {
+  .values-grid { grid-template-columns: 1fr; }
+  .about-img-grid { grid-template-columns: 1fr; grid-template-rows: auto; }
+  .about-img-grid .img-tall { grid-row: span 1; }
+  .about-img-grid img { height: 200px; }
+}

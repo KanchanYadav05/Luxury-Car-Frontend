@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact & Booking | LUXURY·PORTUGAL</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <link rel="stylesheet" href="assets/css/global.css" />
+    <link rel="stylesheet" href="assets/css/header.css" />
+    <link rel="stylesheet" href="assets/css/footer.css" />
+    <link rel="stylesheet" href="assets/css/contact.css" />
+  </head>
+  <body data-page="contact">
+    <div id="header-placeholder"></div>
+
+    <section class="contact-section">
+      <div class="container">
+        <h2 class="section-title" style="text-align: left; margin-bottom: 8px">
+          Get In <span>Touch</span>
+        </h2>
+        <div class="title-underline" style="margin: 16px 0 50px"></div>
+
+        <div class="contact-grid">
+          <!-- ── Forms ── -->
+          <div class="contact-forms">
+            <!-- Booking Form -->
+            <div class="form-panel" id="booking-panel">
+              <div class="form-panel-header">
+                <i class="fas fa-key"></i>
+                <h3>Book a Vehicle</h3>
+                <i class="fas fa-chevron-down toggle-icon"></i>
+              </div>
+              <div class="form-panel-body">
+                <!-- Success banner -->
+                <div class="success-message" id="booking-success">
+                  <i class="fas fa-check-circle"></i> Your booking has been
+                  submitted! We'll confirm within 24 hours.
+                </div>
+
+                <!-- ✅ Shown only when API fails and fallback cars are loaded -->
+                <div
+                  id="booking-api-notice"
+                  style="
+                    display: none;
+                    background: rgba(201, 168, 76, 0.1);
+                    border: 1px solid rgba(201, 168, 76, 0.3);
+                    border-radius: 10px;
+                    padding: 12px 16px;
+                    margin-bottom: 18px;
+                    color: var(--gold);
+                    font-size: 0.85rem;
+                    line-height: 1.5;
+                  "
+                >
+                  <i
+                    class="fas fa-exclamation-triangle"
+                    style="margin-right: 8px"
+                  ></i>
+                  Online booking is temporarily unavailable. Please call us at
+                  <strong>+351 912 345 678</strong> or use the inquiry form
+                  below.
+                </div>
+
+                <form id="booking-form" novalidate>
+                  <div class="form-group">
+                    <label for="b-name">Full Name *</label>
+                    <input
+                      type="text"
+                      id="b-name"
+                      placeholder="Your full name"
+                      required
+                    />
+                  </div>
+
+                  <div class="date-row">
+                    <div class="form-group">
+                      <label for="b-email">Email *</label>
+                      <input
+                        type="email"
+                        id="b-email"
+                        placeholder="your@email.com"
+                        required
+                      />
+                    </div>
+                    <div class="form-group">
+                      <label for="b-phone">Phone *</label>
+                      <input
+                        type="tel"
+                        id="b-phone"
+                        placeholder="+351 912 345 678"
+                        required
+                      />
+                    </div>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="car-select">Select Vehicle *</label>
+                    <select id="car-select" required>
+                      <option value="">Choose a car...</option>
+                    </select>
+                  </div>
+
+                  <div class="date-row">
+                    <div class="form-group">
+                      <label for="pickup-date">Pickup Date *</label>
+                      <input type="date" id="pickup-date" required />
+                    </div>
+                    <div class="form-group">
+                      <label for="return-date">Return Date *</label>
+                      <input type="date" id="return-date" required />
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <label for="b-hours">No. of Hours</label>
+                    <input
+                      type="number"
+                      id="b-hours"
+                      placeholder="e.g. 4"
+                      min="1"
+                      max="24"
+                    />
+                  </div>
+                  <div class="form-group">
+                    <label for="b-message">Special Requests</label>
+                    <textarea
+                      id="b-message"
+                      placeholder="Any special requirements, pickup location, etc."
+                    ></textarea>
+                  </div>
+
+                  <button
+                    type="submit"
+                    class="btn btn-primary"
+                    style="width: 100%"
+                  >
+                    <i class="fas fa-calendar-check"></i> Submit Booking
+                  </button>
+                </form>
+              </div>
+            </div>
+
+            <!-- Inquiry Form -->
+            <div class="form-panel" id="inquiry-panel">
+              <div class="form-panel-header">
+                <i class="fas fa-envelope"></i>
+                <h3>General Inquiry</h3>
+                <i class="fas fa-chevron-down toggle-icon"></i>
+              </div>
+              <div class="form-panel-body">
+                <div class="success-message" id="inquiry-success">
+                  <i class="fas fa-check-circle"></i> Message sent! We'll
+                  respond within a few hours.
+                </div>
+
+                <form id="inquiry-form" novalidate>
+                  <div class="form-group">
+                    <label for="i-name">Full Name *</label>
+                    <input
+                      type="text"
+                      id="i-name"
+                      placeholder="Your full name"
+                      required
+                    />
+                  </div>
+
+                  <div class="date-row">
+                    <div class="form-group">
+                      <label for="i-email">Email *</label>
+                      <input
+                        type="email"
+                        id="i-email"
+                        placeholder="your@email.com"
+                        required
+                      />
+                    </div>
+                    <div class="form-group">
+                      <label for="i-phone">Phone</label>
+                      <input
+                        type="tel"
+                        id="i-phone"
+                        placeholder="+351 912 345 678"
+                      />
+                    </div>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="i-message">Message *</label>
+                    <textarea
+                      id="i-message"
+                      placeholder="How can we help you?"
+                      required
+                    ></textarea>
+                  </div>
+
+                  <button
+                    type="submit"
+                    class="btn btn-outline"
+                    style="width: 100%"
+                  >
+                    <i class="fas fa-paper-plane"></i> Send Message
+                  </button>
+                </form>
+              </div>
+            </div>
+          </div>
+          <!-- end .contact-forms -->
+
+          <!-- ── Info ── -->
+          <div class="contact-info">
+            <h2>
+              Reach
+              <span
+                style="
+                  background: linear-gradient(135deg, #e5c687, #c5a028);
+                  -webkit-background-clip: text;
+                  -webkit-text-fill-color: transparent;
+                  background-clip: text;
+                "
+                >Our Team</span
+              >
+            </h2>
+            <p class="subtitle">
+              Our luxury specialists are available 7 days a week to help you
+              find and book the perfect vehicle for your needs.
+            </p>
+
+            <div class="contact-detail-item">
+              <div class="contact-icon">
+                <i class="fas fa-map-marker-alt"></i>
+              </div>
+              <div class="contact-detail-text">
+                <strong>Headquarters</strong>
+                <span>Avenida da Liberdade 110, 1269-046 Lisbon, Portugal</span>
+              </div>
+            </div>
+            <div class="contact-detail-item">
+              <div class="contact-icon"><i class="fas fa-phone"></i></div>
+              <div class="contact-detail-text">
+                <strong>Phone</strong>
+                <span>+351 912 345 678</span>
+              </div>
+            </div>
+            <div class="contact-detail-item">
+              <div class="contact-icon"><i class="fab fa-whatsapp"></i></div>
+              <div class="contact-detail-text">
+                <strong>WhatsApp</strong>
+                <span>+351 912 345 678</span>
+              </div>
+            </div>
+            <div class="contact-detail-item">
+              <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+              <div class="contact-detail-text">
+                <strong>Email</strong>
+                <span>info@luxuryportugal.com</span>
+              </div>
+            </div>
+            <div class="contact-detail-item">
+              <div class="contact-icon"><i class="fas fa-clock"></i></div>
+              <div class="contact-detail-text">
+                <strong>Opening Hours</strong>
+                <span>Mon–Sun: 8:00 AM – 10:00 PM</span>
+              </div>
+            </div>
+
+            <div
+              style="
+                margin-top: 36px;
+                background: #1a1a1a;
+                border: 1px solid #2a2a2a;
+                border-radius: 18px;
+                padding: 24px;
+              "
+            >
+              <h4
+                style="font-size: 1rem; margin-bottom: 16px; color: var(--gold)"
+              >
+                🚗 Delivery Locations
+              </h4>
+              <p
+                style="color: var(--gray); font-size: 0.9rem; line-height: 1.8"
+              >
+                Humberto Delgado Airport (LIS) &nbsp;·&nbsp; Francisco Sá
+                Carneiro Airport (OPO) &nbsp;·&nbsp; Faro Airport (FAO)
+                &nbsp;·&nbsp; Your Hotel &nbsp;·&nbsp; Custom Address
+              </p>
+            </div>
+          </div>
+        </div>
+        <!-- end .contact-grid -->
+      </div>
+    </section>
+
+    <div id="footer-placeholder"></div>
+
+    <!-- ✅ main.js must be first — provides apiFetch() and showToast() -->
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/contact.js"></script>
+  </body>
+</html>

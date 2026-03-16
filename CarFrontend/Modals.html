@@ -1,0 +1,138 @@
+<!-- ===== GLOBAL MODALS — Booking & Inquiry ===== -->
+<!-- Paste this snippet just before </body> on any page that needs these modals -->
+
+<!-- ── BOOKING MODAL ─────────────────────────────────────────────────── -->
+<div id="booking-modal-overlay" class="gm-overlay">
+  <div class="gm-modal">
+
+    <button class="gm-close" id="booking-modal-close" aria-label="Close">
+      <i class="fas fa-times"></i>
+    </button>
+
+    <div class="gm-header">
+      <i class="fas fa-key gm-header-icon"></i>
+      <div>
+        <h3>Book a Vehicle</h3>
+        <p>We'll confirm your reservation within 24 hours</p>
+      </div>
+    </div>
+
+    <div class="gm-body">
+
+      <div class="gm-success" id="booking-success">
+        <i class="fas fa-check-circle"></i> Booking submitted! We'll confirm within 24 hours.
+      </div>
+
+      <div class="gm-notice" id="booking-api-notice">
+        <i class="fas fa-exclamation-triangle"></i>
+        Online booking is temporarily unavailable. Please call us at <strong>+351 912 345 678</strong>.
+      </div>
+
+      <form id="booking-modal-form" novalidate>
+
+        <div class="gm-group">
+          <label for="bm-name">Full Name *</label>
+          <input type="text" id="bm-name" placeholder="Your full name" required />
+        </div>
+
+        <div class="gm-row">
+          <div class="gm-group">
+            <label for="bm-email">Email *</label>
+            <input type="email" id="bm-email" placeholder="your@email.com" required />
+          </div>
+          <div class="gm-group">
+            <label for="bm-phone">Phone *</label>
+            <input type="tel" id="bm-phone" placeholder="+351 912 345 678" required />
+          </div>
+        </div>
+
+        <div class="gm-group">
+          <label for="bm-car-select">Select Vehicle *</label>
+          <select id="bm-car-select" required>
+            <option value="">Loading vehicles...</option>
+          </select>
+        </div>
+
+        <div class="gm-row">
+          <div class="gm-group">
+            <label for="bm-pickup-date">Pickup Date *</label>
+            <input type="date" id="bm-pickup-date" required />
+          </div>
+          <div class="gm-group">
+            <label for="bm-return-date">Return Date *</label>
+            <input type="date" id="bm-return-date" required />
+          </div>
+        </div>
+
+        <div class="gm-group">
+          <label for="bm-hours">No. of Hours</label>
+          <input type="number" id="bm-hours" placeholder="e.g. 4" min="1" max="24" />
+        </div>
+
+        <div class="gm-group">
+          <label for="bm-message">Special Requests</label>
+          <textarea id="bm-message" placeholder="Pickup location, special requirements..."></textarea>
+        </div>
+
+        <button type="submit" class="gm-btn gm-btn-primary" id="bm-submit-btn">
+          <i class="fas fa-calendar-check"></i> Submit Booking
+        </button>
+
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- ── INQUIRY MODAL ─────────────────────────────────────────────────── -->
+<div id="inquiry-modal-overlay" class="gm-overlay">
+  <div class="gm-modal">
+
+    <button class="gm-close" id="inquiry-modal-close" aria-label="Close">
+      <i class="fas fa-times"></i>
+    </button>
+
+    <div class="gm-header">
+      <i class="fas fa-envelope gm-header-icon"></i>
+      <div>
+        <h3>General Inquiry</h3>
+        <p>We'll respond within a few hours</p>
+      </div>
+    </div>
+
+    <div class="gm-body">
+
+      <div class="gm-success" id="inquiry-success">
+        <i class="fas fa-check-circle"></i> Message sent! We'll get back to you soon.
+      </div>
+
+      <form id="inquiry-modal-form" novalidate>
+
+        <div class="gm-group">
+          <label for="im-name">Full Name *</label>
+          <input type="text" id="im-name" placeholder="Your full name" required />
+        </div>
+
+        <div class="gm-row">
+          <div class="gm-group">
+            <label for="im-email">Email *</label>
+            <input type="email" id="im-email" placeholder="your@email.com" required />
+          </div>
+          <div class="gm-group">
+            <label for="im-phone">Phone</label>
+            <input type="tel" id="im-phone" placeholder="+351 912 345 678" />
+          </div>
+        </div>
+
+        <div class="gm-group">
+          <label for="im-message">Message *</label>
+          <textarea id="im-message" placeholder="How can we help you?" required></textarea>
+        </div>
+
+        <button type="submit" class="gm-btn gm-btn-outline" id="im-submit-btn">
+          <i class="fas fa-paper-plane"></i> Send Message
+        </button>
+
+      </form>
+    </div>
+  </div>
+</div>

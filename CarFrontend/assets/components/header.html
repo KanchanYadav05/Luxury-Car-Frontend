@@ -1,0 +1,208 @@
+<header class="site-header">
+  <div class="container header-inner">
+
+    <!-- ══ LOGO ══ -->
+    <a href="index.html" class="logo" aria-label="Luxury Portugal Home">
+      <span class="logo-icon">
+        <svg width="26" height="26" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M14 3L17.5 9.5L24 7L21 15H7L4 7L10.5 9.5L14 3Z" fill="url(#crown-grad)" opacity="0.95"/>
+          <rect x="5" y="16" width="18" height="3" rx="1.5" fill="url(#crown-grad)" opacity="0.85"/>
+          <circle cx="9"  cy="17.5" r="1.1" fill="#fff" opacity="0.6"/>
+          <circle cx="14" cy="17.5" r="1.3" fill="#fff" opacity="0.8"/>
+          <circle cx="19" cy="17.5" r="1.1" fill="#fff" opacity="0.6"/>
+          <rect x="5" y="20" width="18" height="2" rx="1" fill="url(#crown-grad)" opacity="0.6"/>
+          <defs>
+            <linearGradient id="crown-grad" x1="4" y1="3" x2="24" y2="22" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#e5c687"/>
+              <stop offset="100%" stop-color="#c5a028"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </span>
+      <span class="logo-text">
+        <span class="logo-word-lux">LUXURY PORTUGAL</span>
+      </span>
+    </a>
+
+    <!-- ══ NAV ══ -->
+    <nav class="nav" id="main-nav">
+      <a href="index.html" data-page="home">Home</a>
+      <a href="fleet.html" data-page="fleet">Fleet</a>
+
+      <!-- ── CAR TYPES DROPDOWN ── -->
+      <div class="nav-dropdown" id="nav-car-types">
+        <button class="nav-dropdown-trigger" aria-expanded="false" aria-haspopup="true">
+          Car Types <i class="fas fa-chevron-down nav-chevron"></i>
+        </button>
+        <div class="nav-dropdown-menu">
+          <a href="fleet.html?type=luxury" class="nav-dd-item">
+            <span class="nav-dd-icon"><i class="fas fa-star"></i></span>
+            <span class="nav-dd-text">
+              <span class="nav-dd-label">Luxury Cars</span>
+              <span class="nav-dd-sub">Rolls-Royce, Maybach &amp; more</span>
+            </span>
+          </a>
+          <a href="fleet.html?type=sports" class="nav-dd-item">
+            <span class="nav-dd-icon"><i class="fas fa-bolt"></i></span>
+            <span class="nav-dd-text">
+              <span class="nav-dd-label">Sports Cars</span>
+              <span class="nav-dd-sub">Ferrari, Lamborghini &amp; Porsche</span>
+            </span>
+          </a>
+          <a href="fleet.html?type=exotic" class="nav-dd-item">
+            <span class="nav-dd-icon"><i class="fas fa-gem"></i></span>
+            <span class="nav-dd-text">
+              <span class="nav-dd-label">Exotic Cars</span>
+              <span class="nav-dd-sub">Bugatti, McLaren &amp; Koenigsegg</span>
+            </span>
+          </a>
+          <a href="fleet.html?type=convertible" class="nav-dd-item">
+            <span class="nav-dd-icon"><i class="fas fa-wind"></i></span>
+            <span class="nav-dd-text">
+              <span class="nav-dd-label">Convertible Cars</span>
+              <span class="nav-dd-sub">Open-top luxury driving</span>
+            </span>
+          </a>
+          <a href="fleet.html?type=suv" class="nav-dd-item">
+            <span class="nav-dd-icon"><i class="fas fa-mountain"></i></span>
+            <span class="nav-dd-text">
+              <span class="nav-dd-label">SUV Cars</span>
+              <span class="nav-dd-sub">Urus, Purosangue &amp; Bentayga</span>
+            </span>
+          </a>
+          <a href="fleet.html?type=grand+tourer" class="nav-dd-item">
+            <span class="nav-dd-icon"><i class="fas fa-road"></i></span>
+            <span class="nav-dd-text">
+              <span class="nav-dd-label">Grand Tourers</span>
+              <span class="nav-dd-sub">Bentley, Aston Martin &amp; more</span>
+            </span>
+          </a>
+          <a href="fleet.html?type=economy" class="nav-dd-item">
+            <span class="nav-dd-icon"><i class="fas fa-leaf"></i></span>
+            <span class="nav-dd-text">
+              <span class="nav-dd-label">Economy Cars</span>
+              <span class="nav-dd-sub">BMW, Mercedes-AMG &amp; Audi</span>
+            </span>
+          </a>
+          <div class="nav-dd-footer">
+            <a href="fleet.html" class="nav-dd-view-all">View All Cars <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── CAR BRANDS MEGA-MENU ── -->
+      <div class="nav-dropdown nav-mega" id="nav-car-brands">
+        <button class="nav-dropdown-trigger" aria-expanded="false" aria-haspopup="true">
+          Car Brands <i class="fas fa-chevron-down nav-chevron"></i>
+        </button>
+        <div class="nav-dropdown-menu nav-mega-menu">
+          <div class="mega-header">
+            <span>Browse by Brand</span>
+            <a href="fleet.html" class="mega-view-all">View All <i class="fas fa-arrow-right"></i></a>
+          </div>
+          <div class="mega-grid-inline">
+
+            <a href="fleet.html?brand=Ferrari" class="mega-brand-inline">
+              <div class="mbi-logo">
+                <img src="https://pngimg.com/uploads/ferrari/ferrari_PNG102803.png" alt="Ferrari" loading="lazy" onerror="this.parentElement.innerHTML='<i class=\'fas fa-car\'></i>'"/>
+              </div>
+              <span class="mbi-name">Ferrari</span>
+            </a>
+
+            <a href="fleet.html?brand=Lamborghini" class="mega-brand-inline">
+              <div class="mbi-logo">
+                <img src="https://pngimg.com/uploads/lamborghini/lamborghini_PNG10709.png" alt="Lamborghini" loading="lazy" onerror="this.parentElement.innerHTML='<i class=\'fas fa-car\'></i>'"/>
+              </div>
+              <span class="mbi-name">Lamborghini</span>
+            </a>
+
+            <a href="fleet.html?brand=Bentley" class="mega-brand-inline">
+              <div class="mbi-logo">
+                <img src="https://m.media-amazon.com/images/I/31saptF44VL.jpg" alt="Bentley" loading="lazy" onerror="this.parentElement.innerHTML='<i class=\'fas fa-car\'></i>'"/>
+              </div>
+              <span class="mbi-name">Bentley</span>
+            </a>
+
+            <a href="fleet.html?brand=Rolls-Royce" class="mega-brand-inline">
+              <div class="mbi-logo">
+                <img src="https://deltafonts.com/wp-content/uploads/Rolls-Royce-Motor-Cars-logo.png" alt="Rolls-Royce" loading="lazy" onerror="this.parentElement.innerHTML='<i class=\'fas fa-car\'></i>'"/>
+              </div>
+              <span class="mbi-name">Rolls-Royce</span>
+            </a>
+
+            <a href="fleet.html?brand=Porsche" class="mega-brand-inline">
+              <div class="mbi-logo">
+                <img src="https://inkbotdesign.com/wp-content/uploads/2023/09/porsche-logo-in-1963.webp" alt="Porsche" loading="lazy" onerror="this.parentElement.innerHTML='<i class=\'fas fa-car\'></i>'"/>
+              </div>
+              <span class="mbi-name">Porsche</span>
+            </a>
+
+            <a href="fleet.html?brand=Mercedes" class="mega-brand-inline">
+              <div class="mbi-logo">
+                <img src="https://static.vecteezy.com/system/resources/previews/020/499/565/original/mercedes-benz-brand-logo-symbol-white-design-german-car-automobile-illustration-with-black-background-free-vector.jpg" alt="Mercedes" loading="lazy" onerror="this.parentElement.innerHTML='<i class=\'fas fa-car\'></i>'"/>
+              </div>
+              <span class="mbi-name">Mercedes</span>
+            </a>
+
+            <a href="fleet.html?brand=BMW" class="mega-brand-inline">
+              <div class="mbi-logo">
+                <img src="https://wallpapers.com/images/high/bmw-logo-3840-x-2160-wallpaper-newp289ylh3zaf0o.webp" alt="BMW" loading="lazy" onerror="this.parentElement.innerHTML='<i class=\'fas fa-car\'></i>'"/>
+              </div>
+              <span class="mbi-name">BMW</span>
+            </a>
+
+            <a href="fleet.html?brand=Audi" class="mega-brand-inline">
+              <div class="mbi-logo">
+                <img src="https://th.bing.com/th/id/R.55525464bc8098d7bee45b5e1a29b2c2?rik=XgGPtks4Q5K4yQ&riu=http%3a%2f%2fwww.pixelstalk.net%2fwp-content%2fuploads%2f2016%2f03%2fAudi-Logo-Wallpaper-HD-desktop.jpg&ehk=%2fXGFf6hGrQyFcfcqc2oU%2f0HeZDheyPu2ddotFg0UCOw%3d&risl=&pid=ImgRaw&r=0" alt="Audi" loading="lazy" onerror="this.parentElement.innerHTML='<i class=\'fas fa-car\'></i>'"/>
+              </div>
+              <span class="mbi-name">Audi</span>
+            </a>
+
+            <a href="fleet.html?brand=McLaren" class="mega-brand-inline">
+              <div class="mbi-logo">
+                <img src="https://images.seeklogo.com/logo-png/9/1/mclaren-logo-png_seeklogo-90007.png" alt="McLaren" loading="lazy" onerror="this.parentElement.innerHTML='<i class=\'fas fa-car\'></i>'"/>
+              </div>
+              <span class="mbi-name">McLaren</span>
+            </a>
+
+            <a href="fleet.html?brand=Maserati" class="mega-brand-inline">
+              <div class="mbi-logo">
+                <img src="https://pngimg.com/uploads/maserati/maserati_PNG3.png" alt="Maserati" loading="lazy" onerror="this.parentElement.innerHTML='<i class=\'fas fa-car\'></i>'"/>
+              </div>
+              <span class="mbi-name">Maserati</span>
+            </a>
+
+            <a href="fleet.html?brand=Aston+Martin" class="mega-brand-inline">
+              <div class="mbi-logo">
+                <img src="https://car-logos.b-cdn.net/wp-content/uploads/2023/04/aston-martin-logo-1932-1939-scaled.webp" alt="Aston Martin" loading="lazy" onerror="this.parentElement.innerHTML='<i class=\'fas fa-car\'></i>'"/>
+              </div>
+              <span class="mbi-name">Aston Martin</span>
+            </a>
+
+            <a href="fleet.html?brand=Land+Rover" class="mega-brand-inline">
+              <div class="mbi-logo">
+                <img src="https://www.carlogos.org/logo/Land-Rover-logo-2011-1920x1080.png" alt="Land Rover" loading="lazy" onerror="this.parentElement.innerHTML='<i class=\'fas fa-car\'></i>'"/>
+              </div>
+              <span class="mbi-name">Land Rover</span>
+            </a>
+
+          </div>
+        </div>
+      </div>
+
+      <a href="gallery.html" data-page="gallery">Gallery</a>
+      <a href="about.html" data-page="about">About</a>
+      <a href="contact.html" data-page="contact">Contact</a>
+      <a href="contact.html" class="mobile-book-btn">Book Now</a>
+    </nav>
+
+    <!-- ══ CTA ══ -->
+    <div class="header-cta">
+      <a href="contact.html" class="btn btn-outline header-book-btn">Book Now</a>
+      <div class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+
+  </div>
+</header>

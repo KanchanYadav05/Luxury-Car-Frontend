@@ -1,0 +1,689 @@
+/* ===== FLEET PAGE CSS ===== */
+.page-hero {
+  padding: 80px 0 60px;
+  background: linear-gradient(180deg, var(--black-2) 0%, var(--black) 100%);
+  text-align: center;
+}
+.page-hero .breadcrumb {
+  color: var(--gray);
+  font-size: 0.85rem;
+  margin-bottom: 16px;
+  letter-spacing: 1px;
+}
+.page-hero .breadcrumb a {
+  color: var(--gold);
+  transition: opacity 0.2s;
+}
+.page-hero .breadcrumb a:hover { opacity: 0.7; }
+
+.fleet-section {
+  background: var(--black);
+}
+
+/* Filter bar */
+.filter-bar {
+  background: var(--black-3);
+  border: 1px solid rgba(197,160,40,0.12);
+  border-radius: 20px;
+  padding: 24px 32px;
+  margin-bottom: 55px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px;
+}
+.filter-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--gold);
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  white-space: nowrap;
+}
+.filter-pills {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  flex: 1;
+}
+.filter-pill {
+  background: transparent;
+  border: 1px solid #333;
+  color: var(--gray-light);
+  padding: 8px 20px;
+  border-radius: var(--radius-pill);
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: 'Montserrat', sans-serif;
+}
+.filter-pill:hover { border-color: var(--gold); color: var(--gold); }
+.filter-pill.active {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--black);
+}
+.filter-search {
+  background: var(--black-4);
+  border: 1px solid #333;
+  border-radius: var(--radius-pill);
+  padding: 10px 20px;
+  color: var(--white);
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.9rem;
+  outline: none;
+  transition: border-color 0.2s;
+  min-width: 220px;
+}
+.filter-search:focus { border-color: var(--gold); }
+.filter-search::placeholder { color: var(--gray); }
+
+.fleet-count {
+  color: var(--gray);
+  font-size: 0.85rem;
+  margin-bottom: 28px;
+}
+.fleet-count span { color: var(--gold); font-weight: 600; }
+
+.no-results {
+  text-align: center;
+  padding: 80px 0;
+  color: var(--gray);
+}
+.no-results i { font-size: 3rem; color: #333; margin-bottom: 16px; }
+.no-results p { font-size: 1.1rem; }
+
+/* Modal */
+.modal-overlay {
+  display: none;
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.85);
+  backdrop-filter: blur(10px);
+  z-index: 1000;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.modal-overlay.open {
+  display: flex;
+  animation: fadeIn 0.2s ease;
+}
+.modal {
+  background: var(--black-2);
+  border: 1px solid rgba(197,160,40,0.4);
+  border-radius: var(--radius);
+  max-width: 620px;
+  width: 100%;
+  overflow: hidden;
+  box-shadow: 0 40px 80px rgba(0,0,0,0.8);
+  animation: modalIn 0.3s cubic-bezier(0.2,0.9,0.3,1);
+  max-height: 90vh;
+  overflow-y: auto;
+}
+@keyframes modalIn {
+  from { transform: scale(0.93) translateY(20px); opacity: 0; }
+  to { transform: scale(1) translateY(0); opacity: 1; }
+}
+.modal-img {
+  height: 240px;
+  overflow: hidden;
+}
+.modal-img img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+}
+.modal-body { padding: 32px 36px 36px; }
+.modal-car-name { font-size: 2rem; margin-bottom: 6px; }
+.modal-car-brand {
+  font-size: 0.82rem;
+  color: var(--gray);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 18px;
+}
+.modal-price {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--gold);
+  margin-bottom: 20px;
+}
+.modal-price small { font-size: 1rem; color: var(--gray); font-weight: 400; }
+.modal-desc {
+  color: var(--gray-light);
+  font-size: 0.95rem;
+  line-height: 1.8;
+  margin-bottom: 28px;
+}
+.modal-close-btn {
+  position: absolute;
+  top: 16px; right: 16px;
+  background: rgba(0,0,0,0.6);
+  border: 1px solid #333;
+  color: var(--white);
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: all 0.2s;
+}
+.modal-close-btn:hover { border-color: var(--gold); color: var(--gold); }
+.modal-overlay .modal { position: relative; }
+.modal-actions { display: flex; gap: 12px; }
+.modal-actions .btn { flex: 1; }
+
+@media (max-width: 600px) {
+  .modal-body { padding: 24px; }
+  .modal-actions { flex-direction: column; }
+  .filter-bar { padding: 18px; }
+}
+
+
+/* ─── Filter Bar Extensions ──────────────────────────────────────────────── */
+.filter-bar {
+  position: relative;
+  z-index: 10;
+}
+
+.filter-dropdowns {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+/* ─── Custom Dropdown Base ───────────────────────────────────────────────── */
+.custom-dropdown {
+  position: relative;
+  min-width: 180px;
+}
+
+/* Trigger Button */
+.custom-dropdown-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  background: var(--black-4, #111);
+  border: 1px solid #2e2e2e;
+  border-radius: 50px;
+  padding: 10px 18px 10px 20px;
+  color: var(--gray-light, #ccc);
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    border-color 0.25s ease,
+    color 0.25s ease,
+    background 0.25s ease,
+    box-shadow 0.25s ease;
+  white-space: nowrap;
+  outline: none;
+}
+
+.custom-dropdown-trigger:hover {
+  border-color: rgba(197, 160, 40, 0.5);
+  color: var(--white, #fff);
+}
+
+.custom-dropdown-trigger:focus-visible {
+  border-color: var(--gold, #c5a028);
+  box-shadow: 0 0 0 3px rgba(197, 160, 40, 0.2);
+}
+
+/* Active / has-selection state */
+.custom-dropdown-trigger.has-selection {
+  border-color: var(--gold, #c5a028);
+  color: var(--gold, #c5a028);
+  background: rgba(197, 160, 40, 0.07);
+}
+
+/* When dropdown is open */
+.custom-dropdown.open .custom-dropdown-trigger {
+  border-color: var(--gold, #c5a028);
+  color: var(--white, #fff);
+  border-bottom-left-radius: 16px;
+  border-bottom-right-radius: 16px;
+}
+
+/* When dropdown opens upward, round the top corners instead */
+.custom-dropdown.open.open-up .custom-dropdown-trigger {
+  border-bottom-left-radius: 50px;
+  border-bottom-right-radius: 50px;
+  border-top-left-radius: 16px;
+  border-top-right-radius: 16px;
+}
+
+/* Chevron icon */
+.dropdown-chevron {
+  display: flex;
+  align-items: center;
+  color: var(--gray, #888);
+  transition: color 0.25s ease, transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  font-size: 0.7rem;
+  flex-shrink: 0;
+}
+
+.custom-dropdown.open .dropdown-chevron {
+  transform: rotate(180deg);
+  color: var(--gold, #c5a028);
+}
+
+/* ─── Dropdown Menu ──────────────────────────────────────────────────────── */
+.custom-dropdown-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  bottom: auto;
+  left: 0;
+  min-width: 100%;
+  background: var(--black-2, #141414);
+  border: 1px solid rgba(197, 160, 40, 0.3);
+  border-radius: 16px;
+  z-index: 200;
+  overflow: hidden;
+  box-shadow:
+    0 20px 60px rgba(0, 0, 0, 0.7),
+    0 0 0 1px rgba(197, 160, 40, 0.05) inset;
+
+  /* Hidden state — opens downward by default */
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-8px) scale(0.97);
+  transform-origin: top center;
+  transition:
+    opacity 0.22s cubic-bezier(0.4, 0, 0.2, 1),
+    transform 0.22s cubic-bezier(0.4, 0, 0.2, 1),
+    visibility 0.22s;
+  pointer-events: none;
+}
+
+/* Open state — downward (default) */
+.custom-dropdown.open .custom-dropdown-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
+  pointer-events: all;
+}
+
+/* Pin sort dropdown menu to right to prevent off-screen overflow */
+#sort-dropdown .custom-dropdown-menu {
+  left: auto;
+  right: 0;
+}
+
+/* ─── Smart Dropdown: open upward when near viewport bottom ─────────────── */
+
+/* Position above trigger when .open-up is set */
+.custom-dropdown.open-up .custom-dropdown-menu {
+  top: auto;
+  bottom: calc(100% + 6px);
+  transform-origin: bottom center;
+}
+
+/* Hidden state for upward menus (slide down slightly before opening) */
+.custom-dropdown.open-up .custom-dropdown-menu:not(.custom-dropdown.open .custom-dropdown-menu) {
+  transform: translateY(8px) scale(0.97);
+}
+
+/* Open state for upward menus */
+.custom-dropdown.open.open-up .custom-dropdown-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
+  pointer-events: all;
+}
+
+/* ─── ─────────────────────────────────────────────────────────────────────── */
+
+.dropdown-menu-inner {
+  max-height: 260px;
+  overflow-y: auto;
+  padding: 8px 0;
+
+  /* Scrollbar */
+  scrollbar-width: thin;
+  scrollbar-color: rgba(197, 160, 40, 0.3) transparent;
+}
+
+.dropdown-menu-inner::-webkit-scrollbar {
+  width: 4px;
+}
+.dropdown-menu-inner::-webkit-scrollbar-track {
+  background: transparent;
+}
+.dropdown-menu-inner::-webkit-scrollbar-thumb {
+  background: rgba(197, 160, 40, 0.3);
+  border-radius: 2px;
+}
+
+/* ─── Dropdown Options ───────────────────────────────────────────────────── */
+.dropdown-option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 10px 18px;
+  background: none;
+  border: none;
+  color: var(--gray-light, #ccc);
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 400;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.15s ease, color 0.15s ease;
+  outline: none;
+}
+
+.dropdown-option:hover {
+  background: rgba(197, 160, 40, 0.08);
+  color: var(--white, #fff);
+}
+
+.dropdown-option:focus-visible {
+  background: rgba(197, 160, 40, 0.1);
+  outline: none;
+}
+
+/* Checkmark icon */
+.option-check {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border: 1.5px solid #444;
+  border-radius: 4px;
+  flex-shrink: 0;
+  transition: background 0.2s ease, border-color 0.2s ease;
+  font-size: 0.65rem;
+  color: transparent;
+}
+
+.dropdown-option.selected .option-check {
+  background: var(--gold, #c5a028);
+  border-color: var(--gold, #c5a028);
+  color: var(--black, #000);
+}
+
+.dropdown-option.selected {
+  color: var(--white, #fff);
+}
+
+.option-label {
+  flex: 1;
+  letter-spacing: 0.3px;
+}
+
+/* ─── Dropdown Footer (Clear btn) ────────────────────────────────────────── */
+.dropdown-footer {
+  padding: 8px 18px 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.dropdown-clear-btn {
+  background: none;
+  border: none;
+  color: var(--gray, #888);
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 500;
+  cursor: pointer;
+  padding: 0;
+  letter-spacing: 0.5px;
+  transition: color 0.2s ease;
+  text-transform: uppercase;
+}
+
+.dropdown-clear-btn:hover {
+  color: var(--gold, #c5a028);
+}
+
+/* ─── Filter Bar Layout — Single Row ────────────────────────────────────── */
+.filter-bar {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 10px;
+  padding: 18px 24px !important;
+  position: relative;
+  z-index: 10;
+  /* No overflow here — would clip the absolute-position dropdown menus */
+}
+
+/* Category dropdown wrapper */
+.filter-inline-dropdown {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.filter-inline-dropdown .custom-dropdown {
+  min-width: 140px;
+}
+
+/* Brand & Sort dropdowns — fixed width, don't grow */
+#brand-dropdown { min-width: 148px; flex-shrink: 0; }
+#sort-dropdown  { min-width: 140px; flex-shrink: 0; }
+
+/* Thin vertical divider */
+.filter-divider {
+  display: inline-block;
+  width: 1px;
+  height: 28px;
+  background: rgba(197, 160, 40, 0.18);
+  flex-shrink: 0;
+  margin: 0 2px;
+}
+
+/* Search pinned to the right, fixed comfortable width */
+.filter-search {
+  margin-left: auto;
+  width: 240px !important;
+  flex: none !important;
+  min-width: unset !important;
+}
+
+/* Remove old two-row rules */
+.filter-row,
+.filter-row--bottom { display: contents; }
+.filter-label { display: none; }
+
+/* ─── Loading Spinner ────────────────────────────────────────────────────── */
+.fleet-loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 80px 0;
+}
+
+.loading-spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid rgba(197, 160, 40, 0.15);
+  border-top-color: var(--gold, #c5a028);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ─── Reset btn (small) ──────────────────────────────────────────────────── */
+.btn-sm {
+  padding: 8px 20px;
+  font-size: 0.8rem;
+}
+
+/* ─── Responsive ─────────────────────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .filter-search {
+    width: 180px !important;
+  }
+}
+
+@media (max-width: 680px) {
+  .filter-bar {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .filter-divider { display: none; }
+  .filter-inline-dropdown,
+  .filter-inline-dropdown .custom-dropdown,
+  #brand-dropdown,
+  #sort-dropdown {
+    min-width: unset;
+    flex: 1 1 calc(50% - 4px);
+  }
+  .filter-search {
+    margin-left: 0 !important;
+    width: 100% !important;
+    flex: 1 1 100% !important;
+  }
+  .custom-dropdown-menu {
+    min-width: unset;
+    width: 200px;
+    /* Prevent overflow off right edge of screen */
+    max-width: calc(100vw - 32px);
+  }
+  /* Pin brand dropdown menu to right so it doesn't go off-screen */
+  #brand-dropdown .custom-dropdown-menu,
+  #sort-dropdown .custom-dropdown-menu {
+    left: auto;
+    right: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .custom-dropdown-trigger {
+    padding: 9px 14px;
+    font-size: 0.82rem;
+  }
+}
+/* ══════════════════════════════════════════════════════════
+   ACTIVE FILTER BANNER (when arriving from header nav)
+══════════════════════════════════════════════════════════ */
+#active-filter-banner {
+  background: linear-gradient(90deg, rgba(197,160,40,0.08) 0%, rgba(197,160,40,0.04) 100%);
+  border: 1px solid rgba(197,160,40,0.25);
+  border-radius: 14px;
+  margin-bottom: 20px;
+  animation: fadeUp 0.35s ease both;
+}
+.afb-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 22px;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.afb-label {
+  color: #e5c687;
+  font-size: 0.88rem;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.afb-label i { color: var(--gold); }
+.afb-label strong { color: #fff; font-weight: 700; }
+
+.afb-clear {
+  background: none;
+  border: 1px solid rgba(197,160,40,0.3);
+  color: #888;
+  padding: 6px 14px;
+  border-radius: 50px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 500;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: border-color 0.2s, color 0.2s, background 0.2s;
+  white-space: nowrap;
+}
+.afb-clear:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+  background: rgba(197,160,40,0.06);
+}
+
+/* ══════════════════════════════════════════════════════════
+   DROPDOWN OPTION — icon inline (category dropdown)
+══════════════════════════════════════════════════════════ */
+.option-icon-inline {
+  width: 18px;
+  text-align: center;
+  color: var(--gray);
+  font-size: 0.75rem;
+  flex-shrink: 0;
+  transition: color 0.15s;
+}
+.dropdown-option.selected .option-icon-inline,
+.dropdown-option:hover .option-icon-inline { color: var(--gold); }
+
+/* Option count badge */
+.option-count {
+  margin-left: auto;
+  background: rgba(255,255,255,0.06);
+  color: #666;
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 20px;
+  flex-shrink: 0;
+}
+.dropdown-option.selected .option-count { background: rgba(197,160,40,0.15); color: var(--gold); }
+
+/* ══════════════════════════════════════════════════════════
+   MODAL ENHANCEMENTS (availability, category badge)
+══════════════════════════════════════════════════════════ */
+.modal-cat-badge {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--gold);
+  background: rgba(197,160,40,0.1);
+  border: 1px solid rgba(197,160,40,0.25);
+  padding: 4px 12px;
+  border-radius: 50px;
+  margin-bottom: 10px;
+}
+
+.modal-availability {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 50px;
+  margin-bottom: 18px;
+  letter-spacing: 0.3px;
+}
+.avail-yes {
+  background: rgba(76,175,80,0.1);
+  color: #6fcf72;
+  border: 1px solid rgba(76,175,80,0.25);
+}
+.avail-no {
+  background: rgba(244,67,54,0.1);
+  color: #e57373;
+  border: 1px solid rgba(244,67,54,0.25);
+}
+
+/* Unavailable car card */
+.car-unavailable { opacity: 0.7; }
+.car-unavailable .car-img-wrap { filter: grayscale(0.3); }
+.btn.disabled {
+  pointer-events: none;
+  opacity: 0.4;
+  cursor: not-allowed;
+}
